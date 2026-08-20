@@ -1,0 +1,657 @@
+<div class="settings-page">
+
+  <!-- ========================================= -->
+  <!-- HEADER -->
+  <!-- ========================================= -->
+
+  <div class="settings-header">
+
+    <div>
+
+      <h1>Settings</h1>
+
+      <p>
+        Manage your application settings and preferences.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="dashboard-button"
+      (click)="goToDashboard()"
+    >
+      ← Back to Dashboard
+    </button>
+
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- SETTINGS CONTAINER -->
+  <!-- ========================================= -->
+
+  <div class="settings-container">
+
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================================= -->
+
+    <aside class="settings-sidebar">
+
+
+      <button
+        type="button"
+        (click)="setSection('profile')"
+        [class.active]="activeSection === 'profile'"
+      >
+        👤 Profile
+      </button>
+
+
+      <button
+        type="button"
+        (click)="setSection('security')"
+        [class.active]="activeSection === 'security'"
+      >
+        🔒 Security
+      </button>
+
+
+      <button
+        type="button"
+        (click)="setSection('appearance')"
+        [class.active]="activeSection === 'appearance'"
+      >
+        🎨 Appearance
+      </button>
+
+
+      <button
+        type="button"
+        (click)="setSection('notifications')"
+        [class.active]="activeSection === 'notifications'"
+      >
+        🔔 System
+      </button>
+
+
+      <button
+        type="button"
+        (click)="setSection('institute')"
+        [class.active]="activeSection === 'institute'"
+      >
+        🏫 Institute
+      </button>
+
+
+      <button
+        type="button"
+        (click)="setSection('account')"
+        [class.active]="activeSection === 'account'"
+      >
+        ⚙️ Account
+      </button>
+
+
+    </aside>
+
+
+    <!-- ========================================= -->
+    <!-- SETTINGS CONTENT -->
+    <!-- ========================================= -->
+
+    <main class="settings-content">
+
+
+      <!-- ======================================= -->
+      <!-- PROFILE -->
+      <!-- ======================================= -->
+
+      <section
+        *ngIf="activeSection === 'profile'"
+        class="settings-section"
+      >
+
+        <h2>Admin Profile</h2>
+
+        <p>
+          Update your personal information.
+        </p>
+
+
+        <div class="form-grid">
+
+
+          <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input
+              type="text"
+              [(ngModel)]="fullName"
+              placeholder="Enter full name"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              [(ngModel)]="email"
+              placeholder="Enter email address"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Phone Number</label>
+
+            <input
+              type="tel"
+              [(ngModel)]="phone"
+              placeholder="Enter phone number"
+            >
+
+          </div>
+
+
+        </div>
+
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="saveProfile()"
+        >
+          Save Profile
+        </button>
+
+      </section>
+
+
+      <!-- ======================================= -->
+      <!-- SECURITY -->
+      <!-- ======================================= -->
+
+      <section
+        *ngIf="activeSection === 'security'"
+        class="settings-section"
+      >
+
+        <h2>Security</h2>
+
+        <p>
+          Change your account password.
+        </p>
+
+
+        <button
+          type="button"
+          class="outline-button"
+          (click)="openChangePassword()"
+        >
+          Change Password
+        </button>
+
+
+        <div
+          *ngIf="showPasswordForm"
+          class="password-form"
+        >
+
+
+          <div class="form-group">
+
+            <label>Current Password</label>
+
+            <input
+              type="password"
+              [(ngModel)]="currentPassword"
+              placeholder="Enter current password"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>New Password</label>
+
+            <input
+              type="password"
+              [(ngModel)]="newPassword"
+              placeholder="Enter new password"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>Confirm New Password</label>
+
+            <input
+              type="password"
+              [(ngModel)]="confirmNewPassword"
+              placeholder="Confirm new password"
+            >
+
+          </div>
+
+
+          <p
+            *ngIf="passwordError"
+            class="error-message"
+          >
+            {{ passwordError }}
+          </p>
+
+
+          <p
+            *ngIf="passwordSuccess"
+            class="success-message"
+          >
+            {{ passwordSuccess }}
+          </p>
+
+
+          <div class="button-group">
+
+            <button
+              type="button"
+              class="primary-button"
+              (click)="changePassword()"
+            >
+              Update Password
+            </button>
+
+
+            <button
+              type="button"
+              class="outline-button"
+              (click)="openChangePassword()"
+            >
+              Cancel
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ======================================= -->
+      <!-- APPEARANCE -->
+      <!-- ======================================= -->
+
+      <section
+        *ngIf="activeSection === 'appearance'"
+        class="settings-section"
+      >
+
+        <h2>Appearance</h2>
+
+        <p>
+          Choose your preferred application theme and color.
+        </p>
+
+
+        <!-- PRESET THEMES -->
+
+        <h3 class="sub-title">
+          Theme Colors
+        </h3>
+
+
+        <div class="theme-options">
+
+
+          <button
+            type="button"
+            class="theme-card green"
+            [class.selected]="selectedTheme === 'green'"
+            (click)="selectTheme('green')"
+          >
+            Green
+          </button>
+
+
+          <button
+            type="button"
+            class="theme-card purple"
+            [class.selected]="selectedTheme === 'purple'"
+            (click)="selectTheme('purple')"
+          >
+            Purple
+          </button>
+
+
+          <button
+            type="button"
+            class="theme-card blue"
+            [class.selected]="selectedTheme === 'blue'"
+            (click)="selectTheme('blue')"
+          >
+            Blue
+          </button>
+
+
+          <button
+            type="button"
+            class="theme-card dark"
+            [class.selected]="selectedTheme === 'dark'"
+            (click)="selectTheme('dark')"
+          >
+            Dark
+          </button>
+
+
+        </div>
+
+
+        <!-- CUSTOM COLOR -->
+
+        <div class="custom-color-section">
+
+          <h3>
+            Custom Theme Color
+          </h3>
+
+          <p>
+            Choose any color you want for your application.
+          </p>
+
+
+          <div class="color-picker-row">
+
+
+            <input
+              type="color"
+              [(ngModel)]="customColor"
+              (change)="selectCustomColor()"
+            >
+
+
+            <span>
+              {{ customColor }}
+            </span>
+
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="applySelectedTheme()"
+        >
+          Apply Theme
+        </button>
+
+      </section>
+
+
+      <!-- ======================================= -->
+      <!-- SYSTEM NOTIFICATIONS -->
+      <!-- ======================================= -->
+
+      <section
+        *ngIf="activeSection === 'notifications'"
+        class="settings-section"
+      >
+
+        <h2>System Notifications</h2>
+
+        <p>
+          Manage your notification preferences.
+        </p>
+
+
+        <div class="setting-row">
+
+          <div>
+
+            <h3>
+              System Notifications
+            </h3>
+
+            <p>
+              Receive notifications inside the application.
+            </p>
+
+          </div>
+
+
+          <input
+            type="checkbox"
+            [(ngModel)]="systemNotifications"
+          >
+
+        </div>
+
+
+        <div class="setting-row">
+
+          <div>
+
+            <h3>
+              Email Notifications
+            </h3>
+
+            <p>
+              Receive important updates through email.
+            </p>
+
+          </div>
+
+
+          <input
+            type="checkbox"
+            [(ngModel)]="emailNotifications"
+          >
+
+        </div>
+
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="saveNotifications()"
+        >
+          Save Notification Settings
+        </button>
+
+      </section>
+
+
+      <!-- ======================================= -->
+      <!-- INSTITUTE -->
+      <!-- ======================================= -->
+
+      <section
+        *ngIf="activeSection === 'institute'"
+        class="settings-section"
+      >
+
+        <h2>Institute Details</h2>
+
+        <p>
+          Update your institute information.
+        </p>
+
+
+        <div class="form-grid">
+
+
+          <div class="form-group">
+
+            <label>
+              Institute Name
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="instituteName"
+              placeholder="Enter institute name"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Institute Email
+            </label>
+
+            <input
+              type="email"
+              [(ngModel)]="instituteEmail"
+              placeholder="Enter institute email"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Institute Phone
+            </label>
+
+            <input
+              type="tel"
+              [(ngModel)]="institutePhone"
+              placeholder="Enter institute phone"
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Website
+            </label>
+
+            <input
+              type="text"
+              [(ngModel)]="instituteWebsite"
+              placeholder="Enter website"
+            >
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label>
+              Address
+            </label>
+
+            <textarea
+              [(ngModel)]="instituteAddress"
+              placeholder="Enter institute address"
+              rows="4"
+            ></textarea>
+
+          </div>
+
+
+        </div>
+
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="saveInstitute()"
+        >
+          Save Institute Details
+        </button>
+
+      </section>
+
+
+      <!-- ======================================= -->
+      <!-- ACCOUNT -->
+      <!-- ======================================= -->
+
+      <section
+        *ngIf="activeSection === 'account'"
+        class="settings-section"
+      >
+
+        <h2>Account</h2>
+
+        <p>
+          Manage your account and current session.
+        </p>
+
+
+        <div class="account-info">
+
+          <div>
+
+            <span>Current User</span>
+
+            <strong>
+              {{ fullName }}
+            </strong>
+
+          </div>
+
+
+          <div>
+
+            <span>Email</span>
+
+            <strong>
+              {{ email }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="danger-zone">
+
+          <h3>
+            Logout
+          </h3>
+
+          <p>
+            You will be returned to the login page.
+          </p>
+
+
+          <button
+            type="button"
+            class="danger-button"
+            (click)="logout()"
+          >
+            Logout
+          </button>
+
+        </div>
+
+      </section>
+
+
+    </main>
+
+  </div>
+
+</div>

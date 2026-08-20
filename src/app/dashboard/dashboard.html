@@ -1,0 +1,907 @@
+<div class="dashboard-layout">
+
+  <!-- =====================================================
+       SIDEBAR
+  ====================================================== -->
+
+  <aside class="sidebar">
+
+    <!-- LOGO -->
+
+    <div class="sidebar-logo">
+
+      <div class="logo-icon">
+        🎓
+      </div>
+
+      <div>
+        <h2>StudentMS</h2>
+        <span>Management System</span>
+      </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+
+      <p class="nav-title">
+        MAIN MENU
+      </p>
+
+
+      <!-- DASHBOARD -->
+
+      <a
+        routerLink="/dashboard"
+        class="nav-item active"
+      >
+
+        <span class="nav-icon">
+          ▦
+        </span>
+
+        <span>
+          Dashboard
+        </span>
+
+      </a>
+
+
+      <!-- STUDENT DETAILS -->
+
+      <a
+        routerLink="/student"
+        class="nav-item"
+      >
+
+        <span class="nav-icon">
+          👥
+        </span>
+
+        <span>
+          Student Details
+        </span>
+
+      </a>
+
+
+      <p class="nav-title secondary-title">
+        MANAGEMENT
+      </p>
+
+
+      <!-- REPORTS -->
+
+      <a
+  routerLink="/reports"
+  class="nav-item"
+>
+  <span class="nav-icon">
+    ▤
+  </span>
+
+  <span>
+    Reports
+  </span>
+</a>
+
+
+      <!-- SETTINGS -->
+
+      <a
+  routerLink="/settings"
+  class="nav-item"
+>
+
+        <span class="nav-icon">
+          ⚙
+        </span>
+
+        <span>
+          Settings
+        </span>
+
+      </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+      <div class="help-card">
+
+        <div class="help-icon">
+          ?
+        </div>
+
+        <div>
+
+          <strong>
+            Need Help?
+          </strong>
+
+          <p>
+            Contact administrator
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- LOGOUT -->
+
+      <button
+        type="button"
+        class="logout-button"
+        (click)="logout()"
+      >
+
+        <span>
+          ⇥
+        </span>
+
+        Logout
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ====================================================== -->
+
+  <main class="dashboard-main">
+
+
+    <!-- ===================================================
+         TOP HEADER
+    ==================================================== -->
+
+    <header class="top-header">
+
+      <div class="mobile-brand">
+
+        <div class="mobile-logo">
+          🎓
+        </div>
+
+        <strong>
+          StudentMS
+        </strong>
+
+      </div>
+
+
+      <div class="header-right">
+
+        <!-- NOTIFICATION -->
+
+        <button
+          type="button"
+          class="notification-button"
+        >
+
+          🔔
+
+          <span class="notification-dot">
+          </span>
+
+        </button>
+
+
+        <!-- PROFILE -->
+
+        <div class="user-profile">
+
+          <div class="user-avatar">
+            A
+          </div>
+
+          <div class="user-info">
+
+            <strong>
+              Admin
+            </strong>
+
+            <span>
+              Administrator
+            </span>
+
+          </div>
+
+          <span class="profile-arrow">
+            ▼
+          </span>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+
+    <!-- ===================================================
+         DASHBOARD CONTENT
+    ==================================================== -->
+
+    <section class="dashboard-content">
+
+
+      <!-- =================================================
+           WELCOME
+      ================================================== -->
+
+      <div class="welcome-section">
+
+        <div>
+
+          <p class="breadcrumb">
+            Home / Dashboard
+          </p>
+
+          <h1>
+            Dashboard
+          </h1>
+
+          <p class="welcome-text">
+            Welcome back! Here's what's happening
+            with your students today.
+          </p>
+
+        </div>
+
+
+        <!-- =================================================
+             ADD STUDENT
+             
+             IMPORTANT:
+             Dashboard uses openAddStudent()
+             NOT openAddForm()
+        ================================================== -->
+
+        <button
+          type="button"
+          class="primary-action"
+          (click)="openAddStudent()"
+        >
+
+          <span>
+            +
+          </span>
+
+          Add Student
+
+        </button>
+
+      </div>
+
+
+
+      <!-- =================================================
+           STATISTICS CARDS
+      ================================================== -->
+
+      <div class="stats-grid">
+
+
+        <!-- TOTAL STUDENTS -->
+
+        <div class="stat-card">
+
+          <div class="stat-card-top">
+
+            <div>
+
+              <p>
+                Total Students
+              </p>
+
+              <h2>
+                {{ totalStudents }}
+              </h2>
+
+            </div>
+
+            <div class="stat-icon purple">
+              👥
+            </div>
+
+          </div>
+
+
+          <div class="stat-footer">
+
+            <span class="stat-indicator purple-text">
+              ●
+            </span>
+
+            <span>
+              Registered students
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- ACTIVE STUDENTS -->
+
+        <div class="stat-card">
+
+          <div class="stat-card-top">
+
+            <div>
+
+              <p>
+                Active Students
+              </p>
+
+              <h2>
+                {{ activeStudents }}
+              </h2>
+
+            </div>
+
+            <div class="stat-icon green">
+              ✓
+            </div>
+
+          </div>
+
+
+          <div class="stat-footer">
+
+            <span class="stat-indicator green-text">
+              ●
+            </span>
+
+            <span>
+              Currently active
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- INACTIVE STUDENTS -->
+
+        <div class="stat-card">
+
+          <div class="stat-card-top">
+
+            <div>
+
+              <p>
+                Inactive Students
+              </p>
+
+              <h2>
+                {{ inactiveStudents }}
+              </h2>
+
+            </div>
+
+            <div class="stat-icon orange">
+              !
+            </div>
+
+          </div>
+
+
+          <div class="stat-footer">
+
+            <span class="stat-indicator orange-text">
+              ●
+            </span>
+
+            <span>
+              Currently inactive
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- DATABASE RECORDS -->
+
+        <div class="stat-card">
+
+          <div class="stat-card-top">
+
+            <div>
+
+              <p>
+                Student Records
+              </p>
+
+              <h2>
+                {{ totalStudents }}
+              </h2>
+
+            </div>
+
+            <div class="stat-icon blue">
+              ▤
+            </div>
+
+          </div>
+
+
+          <div class="stat-footer">
+
+            <span class="stat-indicator blue-text">
+              ●
+            </span>
+
+            <span>
+              Database records
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =================================================
+           QUICK ACTIONS
+      ================================================== -->
+
+      <div class="quick-section">
+
+        <div class="section-title">
+
+          <h2>
+            Quick Actions
+          </h2>
+
+          <p>
+            Frequently used student management actions
+          </p>
+
+        </div>
+
+
+        <div class="quick-grid">
+
+
+          <!-- =================================================
+               ADD STUDENT
+
+               IMPORTANT:
+               openAddStudent()
+          ================================================== -->
+
+          <button
+            type="button"
+            class="quick-card"
+            (click)="openAddStudent()"
+          >
+
+            <div class="quick-icon purple-bg">
+              +
+            </div>
+
+            <div>
+
+              <h3>
+                Add Student
+              </h3>
+
+              <p>
+                Register a new student
+              </p>
+
+            </div>
+
+            <span class="quick-arrow">
+              →
+            </span>
+
+          </button>
+
+
+
+          <!-- =================================================
+               VIEW STUDENTS
+          ================================================== -->
+
+          <button
+            type="button"
+            class="quick-card"
+            routerLink="/student"
+          >
+
+            <div class="quick-icon blue-bg">
+              👥
+            </div>
+
+            <div>
+
+              <h3>
+                View Students
+              </h3>
+
+              <p>
+                Manage student records
+              </p>
+
+            </div>
+
+            <span class="quick-arrow">
+              →
+            </span>
+
+          </button>
+
+
+
+          <!-- =================================================
+               REPORTS
+          ================================================== -->
+
+           <button
+            type="button"
+            class="quick-card"
+            routerLink="/reports"
+          >
+
+            <div class="quick-icon green-bg">
+              ▤
+            </div>
+
+            <div>
+
+              <h3>
+                Student Reports
+              </h3>
+
+              <p>
+                View student reports
+              </p>
+
+            </div>
+
+            <span class="quick-arrow">
+              →
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =================================================
+           RECENT STUDENTS
+      ================================================== -->
+
+      <div class="students-section">
+
+
+        <!-- SECTION HEADER -->
+
+        <div class="section-header">
+
+          <div>
+
+            <h2>
+              Recent Students
+            </h2>
+
+            <p>
+              Latest students registered in the system
+            </p>
+
+          </div>
+
+
+          <!-- VIEW ALL -->
+
+          <button
+            type="button"
+            class="view-all-button"
+            routerLink="/student"
+          >
+
+            View All Students
+
+            <span>
+              →
+            </span>
+
+          </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             TABLE
+        ================================================== -->
+
+        <div class="dashboard-table-wrapper">
+
+          <table class="dashboard-table">
+
+
+            <!-- TABLE HEADER -->
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  ID
+                </th>
+
+                <th>
+                  STUDENT
+                </th>
+
+                <th>
+                  EMAIL
+                </th>
+
+                <th>
+                  PHONE
+                </th>
+
+                <th>
+                  COURSE
+                </th>
+
+                <th>
+                  STATUS
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+
+            <!-- TABLE BODY -->
+
+            <tbody>
+
+
+              <!-- LOADING -->
+
+              @if (loading) {
+
+                <tr>
+
+                  <td
+                    colspan="6"
+                    class="table-message"
+                  >
+
+                    <div class="loading-spinner">
+                    </div>
+
+                    Loading student records...
+
+                  </td>
+
+                </tr>
+
+              }
+
+
+              <!-- ERROR -->
+
+              @else if (errorMessage) {
+
+                <tr>
+
+                  <td
+                    colspan="6"
+                    class="table-message error-text"
+                  >
+
+                    ⚠ {{ errorMessage }}
+
+                  </td>
+
+                </tr>
+
+              }
+
+
+              <!-- NO DATA -->
+
+              @else if (students.length === 0) {
+
+                <tr>
+
+                  <td
+                    colspan="6"
+                    class="table-message"
+                  >
+
+                    <div class="empty-table-icon">
+                      👨‍🎓
+                    </div>
+
+                    <strong>
+                      No students found
+                    </strong>
+
+                    <p>
+                      Add your first student to get started.
+                    </p>
+
+                  </td>
+
+                </tr>
+
+              }
+
+
+              <!-- STUDENT DATA -->
+
+              @else {
+
+                @for (
+                  student of students.slice(0, 5);
+                  track student.id
+                ) {
+
+                  <tr>
+
+
+                    <!-- ID -->
+
+                    <td>
+
+                      <span class="student-id">
+                        #{{ student.id }}
+                      </span>
+
+                    </td>
+
+
+
+                    <!-- STUDENT -->
+
+                    <td>
+
+                      <div class="dashboard-student">
+
+                        <div class="dashboard-avatar">
+
+                          {{
+                            student.name
+                              ? student.name
+                                  .charAt(0)
+                                  .toUpperCase()
+                              : '?'
+                          }}
+
+                        </div>
+
+
+                        <div>
+
+                          <strong>
+                            {{ student.name }}
+                          </strong>
+
+                          <span>
+                            Student
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </td>
+
+
+
+                    <!-- EMAIL -->
+
+                    <td>
+                      {{ student.email }}
+                    </td>
+
+
+
+                    <!-- PHONE -->
+
+                    <td>
+                      {{ student.phone }}
+                    </td>
+
+
+
+                    <!-- COURSE -->
+
+                    <td>
+
+                      <span class="course-pill">
+                        {{ student.course }}
+                      </span>
+
+                    </td>
+
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                      <span
+                        class="dashboard-status"
+                        [class.inactive]="
+                          student.status === 'Inactive'
+                        "
+                      >
+
+                        <span class="status-dot">
+                        </span>
+
+                        {{ student.status }}
+
+                      </span>
+
+                    </td>
+
+                  </tr>
+
+                }
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =================================================
+           FOOTER
+      ================================================== -->
+
+      <footer class="dashboard-footer">
+
+        <span>
+          © 2026 Student Management System
+        </span>
+
+        <span>
+          All rights reserved.
+        </span>
+
+      </footer>
+
+
+    </section>
+
+  </main>
+
+</div>

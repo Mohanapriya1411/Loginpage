@@ -1,0 +1,115 @@
+/* =====================================================
+   GLOBAL THEME COLORS
+===================================================== */
+
+:root {
+  --primary: #16a34a;
+  --primary-dark: #15803d;
+
+  --background: #f4faf6;
+  --surface: #ffffff;
+
+  --text: #1f2937;
+  --text-light: #6b7280;
+
+  --border: #dce9df;
+  --hover: #edf8f1;
+
+  --input-bg: #ffffff;
+}
+
+
+/* ================= GREEN ================= */
+
+html[data-theme="green"] {
+  --primary: #16a34a;
+  --primary-dark: #15803d;
+
+  --background: #f4faf6;
+  --surface: #ffffff;
+
+  --text: #1f2937;
+  --text-light: #6b7280;
+
+  --border: #dce9df;
+  --hover: #edf8f1;
+
+  --input-bg: #ffffff;
+}
+
+
+/* ================= PURPLE ================= */
+
+html[data-theme="purple"] {
+  --primary: #7650c6;
+  --primary-dark: #6440ad;
+
+  --background: #f8f7fb;
+  --surface: #ffffff;
+
+  --text: #27202f;
+  --text-light: #8b8297;
+
+  --border: #e8e4ed;
+  --hover: #f3effc;
+
+  --input-bg: #ffffff;
+}
+
+
+/* ================= BLUE ================= */
+
+html[data-theme="blue"] {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+
+  --background: #f5f8ff;
+  --surface: #ffffff;
+
+  --text: #1f2937;
+  --text-light: #6b7280;
+
+  --border: #dbe5f5;
+  --hover: #edf4ff;
+
+  --input-bg: #ffffff;
+}
+
+
+/* ================= DARK ================= */
+
+html[data-theme="dark"] {
+  --primary: #9b7bea;
+  --primary-dark: #825fd0;
+
+  --background: #17141d;
+  --surface: #211d28;
+
+  --text: #f5f2f8;
+  --text-light: #aaa2b3;
+
+  --border: #393341;
+  --hover: #2b2535;
+
+  --input-bg: #292332;
+}
+
+
+/* ================= GLOBAL ================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  min-height: 100%;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family: Arial, Helvetica, sans-serif;
+}

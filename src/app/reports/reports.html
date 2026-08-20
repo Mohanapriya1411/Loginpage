@@ -1,0 +1,651 @@
+<div class="reports-page">
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <div class="reports-header">
+
+    <div>
+
+      <p class="breadcrumb">
+        Home / Reports
+      </p>
+
+      <h1>
+        Student Reports
+      </h1>
+
+      <p>
+        View student statistics and detailed reports
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="back-button"
+      routerLink="/dashboard"
+    >
+      ← Dashboard
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       SUMMARY CARDS
+  ====================================================== -->
+
+  <div class="report-cards">
+
+    <!-- TOTAL -->
+
+    <div class="report-card">
+
+      <div class="report-icon purple">
+        👥
+      </div>
+
+      <div>
+
+        <span>
+          Total Students
+        </span>
+
+        <h2>
+          {{ totalStudents }}
+        </h2>
+
+        <small>
+          Registered students
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- ACTIVE -->
+
+    <div class="report-card">
+
+      <div class="report-icon green">
+        ✓
+      </div>
+
+      <div>
+
+        <span>
+          Active Students
+        </span>
+
+        <h2>
+          {{ activeStudents }}
+        </h2>
+
+        <small>
+          Currently active
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- INACTIVE -->
+
+    <div class="report-card">
+
+      <div class="report-icon orange">
+        !
+      </div>
+
+      <div>
+
+        <span>
+          Inactive Students
+        </span>
+
+        <h2>
+          {{ inactiveStudents }}
+        </h2>
+
+        <small>
+          Currently inactive
+        </small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       COURSE + GENDER REPORTS
+  ====================================================== -->
+
+  <div class="reports-grid">
+
+    <!-- COURSE-WISE -->
+
+    <div class="report-section">
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>
+            Course-wise Report
+          </h2>
+
+          <p>
+            Students enrolled in each course
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="course-list">
+
+        @for (
+          course of courseReports;
+          track course.name
+        ) {
+
+          <div class="course-row">
+
+            <div class="course-info">
+
+              <div class="course-icon">
+                🎓
+              </div>
+
+              <div>
+
+                <strong>
+                  {{ course.name }}
+                </strong>
+
+                <span>
+                  {{ course.count }} students
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="course-progress">
+
+              <div class="progress-bar">
+
+                <div
+                  class="progress-value"
+                  [style.width.%]="course.percentage"
+                >
+                </div>
+
+              </div>
+
+              <span>
+                {{ course.percentage }}%
+              </span>
+
+            </div>
+
+          </div>
+
+        }
+
+
+        @if (courseReports.length === 0) {
+
+          <div class="empty-report">
+            No course data available
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+
+    <!-- GENDER-WISE -->
+
+    <div class="report-section">
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>
+            Gender-wise Report
+          </h2>
+
+          <p>
+            Student distribution by gender
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="gender-list">
+
+        <!-- MALE -->
+
+        <div class="gender-row">
+
+          <div class="gender-name">
+
+            <span class="gender-dot male"></span>
+
+            Male
+
+          </div>
+
+          <strong>
+            {{ maleStudents }}
+          </strong>
+
+        </div>
+
+
+        <!-- FEMALE -->
+
+        <div class="gender-row">
+
+          <div class="gender-name">
+
+            <span class="gender-dot female"></span>
+
+            Female
+
+          </div>
+
+          <strong>
+            {{ femaleStudents }}
+          </strong>
+
+        </div>
+
+
+        <!-- OTHER -->
+
+        <div class="gender-row">
+
+          <div class="gender-name">
+
+            <span class="gender-dot other"></span>
+
+            Other
+
+          </div>
+
+          <strong>
+            {{ otherStudents }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       STUDENT DETAILS REPORT
+  ====================================================== -->
+
+  <div class="student-report">
+
+    <!-- SECTION HEADER -->
+
+    <div class="section-header">
+
+      <div>
+
+        <h2>
+          Student Details Report
+        </h2>
+
+        <p>
+          Complete student information
+        </p>
+
+      </div>
+
+
+      <!-- =================================================
+           REPORT ACTIONS
+      ================================================== -->
+
+      <div class="report-actions">
+
+        <!-- PDF -->
+
+        <button
+          type="button"
+          class="export-button pdf-button"
+          (click)="exportPDF()"
+        >
+
+          <span>
+            📄
+          </span>
+
+          Export PDF
+
+        </button>
+
+
+        <!-- EXCEL -->
+
+        <button
+          type="button"
+          class="export-button excel-button"
+          (click)="exportExcel()"
+        >
+
+          <span>
+            📊
+          </span>
+
+          Export Excel
+
+        </button>
+
+
+        <!-- PRINT -->
+
+        <button
+          type="button"
+          class="export-button print-button"
+          (click)="printReport()"
+        >
+
+          <span>
+            🖨️
+          </span>
+
+          Print Report
+
+        </button>
+
+
+        <!-- MANAGE STUDENTS -->
+
+        <button
+          type="button"
+          class="view-button"
+          routerLink="/student"
+        >
+
+          Manage Students →
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         STUDENT TABLE
+    ================================================== -->
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <!-- TABLE HEADER -->
+
+        <thead>
+
+          <tr>
+
+            <th>
+              ID
+            </th>
+
+            <th>
+              STUDENT
+            </th>
+
+            <th>
+              EMAIL
+            </th>
+
+            <th>
+              PHONE
+            </th>
+
+            <th>
+              COURSE
+            </th>
+
+            <th>
+              GENDER
+            </th>
+
+            <th>
+              STATUS
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <!-- TABLE BODY -->
+
+        <tbody>
+
+          <!-- LOADING -->
+
+          @if (loading) {
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="empty-table"
+              >
+
+                Loading student reports...
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          <!-- ERROR -->
+
+          @else if (errorMessage) {
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="empty-table"
+              >
+
+                ⚠ {{ errorMessage }}
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          <!-- NO STUDENTS -->
+
+          @else if (students.length === 0) {
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="empty-table"
+              >
+
+                <div>
+                  👨‍🎓
+                </div>
+
+                <strong>
+                  No students found
+                </strong>
+
+                <p>
+                  Add students to generate reports.
+                </p>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+          <!-- STUDENT DATA -->
+
+          @else {
+
+            @for (
+              student of students;
+              track student.id
+            ) {
+
+              <tr>
+
+                <!-- ID -->
+
+                <td>
+
+                  <strong>
+                    #{{ student.id }}
+                  </strong>
+
+                </td>
+
+
+                <!-- STUDENT -->
+
+                <td>
+
+                  <div class="student-name">
+
+                    <div class="avatar">
+
+                      {{
+                        student.name
+                          ? student.name
+                              .charAt(0)
+                              .toUpperCase()
+                          : '?'
+                      }}
+
+                    </div>
+
+                    <strong>
+                      {{ student.name }}
+                    </strong>
+
+                  </div>
+
+                </td>
+
+
+                <!-- EMAIL -->
+
+                <td>
+                  {{ student.email }}
+                </td>
+
+
+                <!-- PHONE -->
+
+                <td>
+                  {{ student.phone }}
+                </td>
+
+
+                <!-- COURSE -->
+
+                <td>
+
+                  <span class="course-badge">
+                    {{ student.course }}
+                  </span>
+
+                </td>
+
+
+                <!-- GENDER -->
+
+                <td>
+                  {{ student.gender }}
+                </td>
+
+
+                <!-- STATUS -->
+
+                <td>
+
+                  <span
+                    class="status-badge"
+                    [class.inactive]="
+                      student.status === 'Inactive'
+                    "
+                  >
+
+                    {{ student.status }}
+
+                  </span>
+
+                </td>
+
+              </tr>
+
+            }
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="reports-footer">
+
+    <span>
+      © 2026 Student Management System
+    </span>
+
+    <span>
+      All rights reserved.
+    </span>
+
+  </footer>
+
+</div>

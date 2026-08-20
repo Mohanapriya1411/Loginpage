@@ -1,0 +1,1166 @@
+<div class="student-page">
+
+  <!-- =====================================================
+       PAGE HEADER
+  ====================================================== -->
+
+  <div class="page-header">
+
+    <div class="page-title">
+
+      <h1>Student Details</h1>
+
+      <p>
+        Manage student information and records
+      </p>
+
+    </div>
+
+
+    <div class="header-actions">
+
+      <a
+        routerLink="/dashboard"
+        class="back-button"
+      >
+        ← Dashboard
+      </a>
+
+
+      <button
+        type="button"
+        class="add-button"
+        (click)="openAddForm()"
+      >
+        + Add Student
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       SUCCESS MESSAGE
+  ====================================================== -->
+
+  @if (successMessage) {
+
+    <div class="success-message">
+
+      <span>✓</span>
+
+      {{ successMessage }}
+
+    </div>
+
+  }
+
+
+  <!-- =====================================================
+       ERROR MESSAGE
+  ====================================================== -->
+
+  @if (errorMessage && !loading) {
+
+    <div class="error-message">
+
+      <span>!</span>
+
+      {{ errorMessage }}
+
+    </div>
+
+  }
+
+
+  <!-- =====================================================
+       ADD / EDIT STUDENT FORM
+  ====================================================== -->
+
+  @if (showForm) {
+
+    <div class="form-card">
+
+      <!-- FORM HEADER -->
+
+      <div class="form-header">
+
+        <div>
+
+          <h2>
+            {{
+              isEditMode
+                ? 'Edit Student'
+                : 'Add New Student'
+            }}
+          </h2>
+
+          <p>
+            Enter the student information below
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="close-button"
+          (click)="closeForm()"
+          [disabled]="saving"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- FORM -->
+
+      <form
+        [formGroup]="studentForm"
+        (ngSubmit)="saveStudent()"
+      >
+
+        <div class="form-grid">
+
+
+          <!-- =================================================
+               STUDENT NAME
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Student Name
+              <span>*</span>
+            </label>
+
+
+            <input
+              type="text"
+              placeholder="Enter student name"
+              formControlName="name"
+            />
+
+
+            @if (
+              studentForm.controls.name.touched &&
+              studentForm.controls.name.hasError('required')
+            ) {
+
+              <small class="error">
+                Student name is required
+              </small>
+
+            }
+
+
+            @if (
+              studentForm.controls.name.touched &&
+              studentForm.controls.name.hasError('minlength')
+            ) {
+
+              <small class="error">
+                Name must contain at least 2 characters
+              </small>
+
+            }
+
+          </div>
+
+
+
+          <!-- =================================================
+               EMAIL
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Email
+              <span>*</span>
+            </label>
+
+
+            <input
+              type="email"
+              placeholder="Enter email address"
+              formControlName="email"
+            />
+
+
+            @if (
+              studentForm.controls.email.touched &&
+              studentForm.controls.email.hasError('required')
+            ) {
+
+              <small class="error">
+                Email is required
+              </small>
+
+            }
+
+
+            @if (
+              studentForm.controls.email.touched &&
+              studentForm.controls.email.hasError('email')
+            ) {
+
+              <small class="error">
+                Enter a valid email address
+              </small>
+
+            }
+
+          </div>
+
+
+
+          <!-- =================================================
+               PHONE
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Phone Number
+              <span>*</span>
+            </label>
+
+
+            <input
+              type="text"
+              maxlength="10"
+              placeholder="10 digit phone number"
+              formControlName="phone"
+            />
+
+
+            @if (
+              studentForm.controls.phone.touched &&
+              studentForm.controls.phone.hasError('required')
+            ) {
+
+              <small class="error">
+                Phone number is required
+              </small>
+
+            }
+
+
+            @if (
+              studentForm.controls.phone.touched &&
+              studentForm.controls.phone.hasError('pattern')
+            ) {
+
+              <small class="error">
+                Enter a valid 10 digit number
+              </small>
+
+            }
+
+          </div>
+
+
+
+          <!-- =================================================
+               COURSE
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Course
+              <span>*</span>
+            </label>
+
+
+            <select
+              formControlName="course"
+            >
+
+              <option value="">
+                Select Course
+              </option>
+
+              <option value="BCA">
+                BCA
+              </option>
+
+              <option value="BSc Computer Science">
+                BSc Computer Science
+              </option>
+
+              <option value="BBA">
+                BBA
+              </option>
+
+              <option value="BCom">
+                BCom
+              </option>
+
+              <option value="MCA">
+                MCA
+              </option>
+
+              <option value="MBA">
+                MBA
+              </option>
+
+            </select>
+
+
+            @if (
+              studentForm.controls.course.touched &&
+              studentForm.controls.course.hasError('required')
+            ) {
+
+              <small class="error">
+                Please select a course
+              </small>
+
+            }
+
+          </div>
+
+
+
+          <!-- =================================================
+               GENDER
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Gender
+              <span>*</span>
+            </label>
+
+
+            <select
+              formControlName="gender"
+            >
+
+              <option value="">
+                Select Gender
+              </option>
+
+              <option value="Male">
+                Male
+              </option>
+
+              <option value="Female">
+                Female
+              </option>
+
+              <option value="Other">
+                Other
+              </option>
+
+            </select>
+
+
+            @if (
+              studentForm.controls.gender.touched &&
+              studentForm.controls.gender.hasError('required')
+            ) {
+
+              <small class="error">
+                Please select gender
+              </small>
+
+            }
+
+          </div>
+
+
+
+          <!-- =================================================
+               STATUS
+          ================================================== -->
+
+          <div class="form-group">
+
+            <label>
+              Status
+            </label>
+
+
+            <select
+              formControlName="status"
+            >
+
+              <option value="Active">
+                Active
+              </option>
+
+              <option value="Inactive">
+                Inactive
+              </option>
+
+            </select>
+
+          </div>
+
+
+
+          <!-- =================================================
+               ADDRESS
+          ================================================== -->
+
+          <div class="form-group full-width">
+
+            <label>
+              Address
+              <span>*</span>
+            </label>
+
+
+            <textarea
+              rows="4"
+              placeholder="Enter student address"
+              formControlName="address"
+            ></textarea>
+
+
+            @if (
+              studentForm.controls.address.touched &&
+              studentForm.controls.address.hasError('required')
+            ) {
+
+              <small class="error">
+                Address is required
+              </small>
+
+            }
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FORM ACTIONS
+        ================================================== -->
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeForm()"
+            [disabled]="saving"
+          >
+            Cancel
+          </button>
+
+
+          <button
+            type="submit"
+            class="save-button"
+            [disabled]="saving"
+          >
+
+            @if (saving) {
+
+              <span>
+                Saving...
+              </span>
+
+            }
+
+            @else {
+
+              <span>
+                {{
+                  isEditMode
+                    ? 'Update Student'
+                    : 'Save Student'
+                }}
+              </span>
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+
+
+  <!-- =====================================================
+       STUDENT TABLE CARD
+  ====================================================== -->
+
+  <div class="table-card">
+
+
+    <!-- TABLE HEADER -->
+
+    <div class="table-header">
+
+      <div>
+
+        <h2>
+          All Students
+        </h2>
+
+
+        <p>
+
+          @if (loading) {
+
+            Loading students...
+
+          }
+
+          @else {
+
+            {{ students.length }}
+            student(s) registered
+
+          }
+
+        </p>
+
+      </div>
+
+
+
+      <!-- SEARCH -->
+
+      <div class="search-box">
+
+        <span>
+          ⌕
+        </span>
+
+
+        <input
+          type="text"
+          placeholder="Search students..."
+          [(ngModel)]="searchText"
+        />
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TABLE
+    ====================================================== -->
+
+    <div class="table-wrapper">
+
+      <table>
+
+
+        <!-- TABLE HEAD -->
+
+        <thead>
+
+          <tr>
+
+            <th>
+              S.NO
+            </th>
+
+            <th>
+              STUDENT
+            </th>
+
+            <th>
+              EMAIL
+            </th>
+
+            <th>
+              PHONE
+            </th>
+
+            <th>
+              COURSE
+            </th>
+
+            <th>
+              STATUS
+            </th>
+
+            <th>
+              ACTIONS
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+
+        <!-- TABLE BODY -->
+
+        <tbody>
+
+
+          <!-- =================================================
+               LOADING
+          ================================================== -->
+
+          @if (loading) {
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  ⏳
+                </div>
+
+
+                <h3>
+                  Loading students...
+                </h3>
+
+
+                <p>
+                  Please wait while student details are loading.
+                </p>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+
+          <!-- =================================================
+               ERROR
+          ================================================== -->
+
+          @else if (errorMessage) {
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  ⚠️
+                </div>
+
+
+                <h3>
+                  Unable to load students
+                </h3>
+
+
+                <p>
+                  {{ errorMessage }}
+                </p>
+
+
+                <button
+                  type="button"
+                  class="empty-add-button"
+                  (click)="loadStudents()"
+                >
+                  ↻ Retry
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+
+
+          <!-- =================================================
+               STUDENT DATA
+          ================================================== -->
+
+          @else {
+
+            @for (
+              student of filteredStudents;
+              track student.id
+            ) {
+
+              <tr>
+
+
+                <!-- S.NO -->
+
+                <td>
+                  {{ $index + 1 }}
+                </td>
+
+
+
+                <!-- STUDENT -->
+
+                <td>
+
+                  <div class="student-name">
+
+                    <div class="student-avatar">
+
+                      {{
+                        student.name
+                          ? student.name
+                              .charAt(0)
+                              .toUpperCase()
+                          : '?'
+                      }}
+
+                    </div>
+
+
+                    <div>
+
+                      <strong>
+                        {{ student.name }}
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+
+                <!-- EMAIL -->
+
+                <td>
+                  {{ student.email }}
+                </td>
+
+
+
+                <!-- PHONE -->
+
+                <td>
+                  {{ student.phone }}
+                </td>
+
+
+
+                <!-- COURSE -->
+
+                <td>
+
+                  <span class="course-badge">
+                    {{ student.course }}
+                  </span>
+
+                </td>
+
+
+
+                <!-- STATUS -->
+
+                <td>
+
+                  <span
+                    class="status-badge"
+                    [class.inactive]="
+                      student.status === 'Inactive'
+                    "
+                  >
+
+                    <span class="status-dot">
+                    </span>
+
+                    {{ student.status }}
+
+                  </span>
+
+                </td>
+
+
+
+                <!-- ACTIONS -->
+
+                <td>
+
+                  <div class="action-buttons">
+
+
+                    <!-- VIEW -->
+
+                    <button
+                      type="button"
+                      class="view-button"
+                      (click)="viewStudentDetails($index)"
+                    >
+                      View
+                    </button>
+
+
+                    <!-- EDIT -->
+
+                    <button
+                      type="button"
+                      class="edit-button"
+                      (click)="editStudent($index)"
+                    >
+                      Edit
+                    </button>
+
+
+                    <!-- DELETE -->
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      (click)="deleteStudent($index)"
+                      [disabled]="deleting"
+                    >
+                      Delete
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+
+
+            <!-- =================================================
+                 NO STUDENTS
+            ================================================== -->
+
+            @if (filteredStudents.length === 0) {
+
+              <tr>
+
+                <td
+                  colspan="7"
+                  class="empty-state"
+                >
+
+                  <div class="empty-icon">
+                    👨‍🎓
+                  </div>
+
+
+                  <h3>
+                    No students found
+                  </h3>
+
+
+                  @if (searchText) {
+
+                    <p>
+                      No students match your search.
+                    </p>
+
+                  }
+
+                  @else {
+
+                    <p>
+                      Add your first student to get started.
+                    </p>
+
+                  }
+
+
+                  @if (!searchText) {
+
+                    <button
+                      type="button"
+                      class="empty-add-button"
+                      (click)="openAddForm()"
+                    >
+                      + Add Student
+                    </button>
+
+                  }
+
+                </td>
+
+              </tr>
+
+            }
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       VIEW STUDENT DETAILS MODAL
+  ====================================================== -->
+
+  @if (viewStudent && selectedStudent) {
+
+    <div
+      class="modal-overlay"
+      (click)="closeStudentDetails()"
+    >
+
+
+      <div
+        class="student-modal"
+        (click)="$event.stopPropagation()"
+      >
+
+
+        <!-- =================================================
+             MODAL HEADER
+        ================================================== -->
+
+        <div class="modal-header">
+
+          <div>
+
+            <h2>
+              Student Details
+            </h2>
+
+            <p>
+              Complete student information
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="close-button"
+            (click)="closeStudentDetails()"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PROFILE
+        ================================================== -->
+
+        <div class="student-profile">
+
+          <div class="profile-avatar">
+
+            {{
+              selectedStudent.name
+                ? selectedStudent.name
+                    .charAt(0)
+                    .toUpperCase()
+                : '?'
+            }}
+
+          </div>
+
+
+          <div>
+
+            <h3>
+              {{ selectedStudent.name }}
+            </h3>
+
+            <p>
+              {{ selectedStudent.course }}
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             DETAILS
+        ================================================== -->
+
+        <div class="details-grid">
+
+
+          <!-- ID -->
+
+          <div class="detail-item">
+
+            <span>
+              Student ID
+            </span>
+
+            <strong>
+              {{ selectedStudent.id }}
+            </strong>
+
+          </div>
+
+
+
+          <!-- STATUS -->
+
+          <div class="detail-item">
+
+            <span>
+              Status
+            </span>
+
+            <strong>
+
+              <span
+                class="status-badge"
+                [class.inactive]="
+                  selectedStudent.status === 'Inactive'
+                "
+              >
+
+                <span class="status-dot">
+                </span>
+
+                {{ selectedStudent.status }}
+
+              </span>
+
+            </strong>
+
+          </div>
+
+
+
+          <!-- EMAIL -->
+
+          <div class="detail-item">
+
+            <span>
+              Email
+            </span>
+
+            <strong>
+              {{ selectedStudent.email }}
+            </strong>
+
+          </div>
+
+
+
+          <!-- PHONE -->
+
+          <div class="detail-item">
+
+            <span>
+              Phone
+            </span>
+
+            <strong>
+              {{ selectedStudent.phone }}
+            </strong>
+
+          </div>
+
+
+
+          <!-- COURSE -->
+
+          <div class="detail-item">
+
+            <span>
+              Course
+            </span>
+
+            <strong>
+              {{ selectedStudent.course }}
+            </strong>
+
+          </div>
+
+
+
+          <!-- GENDER -->
+
+          <div class="detail-item">
+
+            <span>
+              Gender
+            </span>
+
+            <strong>
+              {{ selectedStudent.gender }}
+            </strong>
+
+          </div>
+
+
+
+          <!-- ADDRESS -->
+
+          <div class="detail-item full-width">
+
+            <span>
+              Address
+            </span>
+
+            <strong>
+              {{ selectedStudent.address }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MODAL FOOTER
+        ================================================== -->
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeStudentDetails()"
+          >
+            Close
+          </button>
+
+
+          <button
+            type="button"
+            class="edit-button"
+            (click)="editStudentFromView()"
+          >
+            Edit Student
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
